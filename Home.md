@@ -45,18 +45,18 @@ This stage was not executed as doctors felt not able to express requirements, bu
 
 _ST4 - DQ model definition:_ 
 
-We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context suggests 3 dimensions: 
+We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context components suggests 3 dimensions: 
 * Accuracy
 * Completeness
 * Consistency
 
-In particular, a detailed analysis of the context components allowed us to select more specific facets (called DQ factors) of each DQ dimension, for instance:  
+In particular, a detailed analysis of the context components allowed us to select more specific facets, called DQ factors, of each DQ dimension. For instance:  
 * Syntactic accuracy from R4, and Precision from R1 (for Accuracy)
 * Density from FN and R2 (for Completeness)
 * Domain integrity from BR1 and R4, Intra-relation integrity from R5 and R6, and Inter-relation integrity from R3 (for Consistency)
 
 For each DQ dimension, we defined DQ metrics, and implemented measuring methods that take parameters from some context components. 
-For example, next we present the pseudo-code of one of the methods, called **CheckDomainRule**. This method checks whether values of a numerical attribute are within a given range. It is used to check whether business rule BR1 (a context component) is satisfied. 
+For example, next we present the pseudo-code of one of the methods, called **CheckDomainRule**. This method checks whether values of a numerical attribute are within a given range. It is used to check whether business rule BR1, a context component, is satisfied. 
 
 **checkDomainRule(T:tableName, A:attributeName, MIN, MAX:integer){**
 
@@ -88,17 +88,17 @@ For example, next we present the pseudo-code of one of the methods, called **Che
 
 **}**
 
-Finally, the DQ model includes 3 DQ dimensions, their DQ factors (5 different), and several DQ metrics and measurement methods, whose implementation was carried out by Imen Haddar. Measurement methods were implemented in python within a Jupiter notebook and they can be consulted at the following link: 
+Finally, the DQ model includes 3 DQ dimensions, their DQ factors (5 different), and several DQ metrics and measurement methods, whose implementation was carried out by Imen Haddar. Measurement methods were implemented in Python within a Jupiter notebook. They can be consulted at the following link: 
 
 [Implementation of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
 _ST5 - DQ measurement:_ 
 
-This stage executed the measurement methods, collecting DQ metadata and then, _the DQ assessment stage_, was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). 
+This stage executed the measurement methods, collecting DQ metadata which was stored in a specially designed database.
 
 _ST6 - DQ assessment:_ 
 
-DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined and is being implemented within an ETL tool.
+This stage was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined (execution of the last phase of our methodology), and will be implemented within an ETL tool.
 
 **RESULTS:**
 
