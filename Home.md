@@ -1,7 +1,7 @@
 **Introduction:**
 We experimented our approach within a regional research project in collaboration with the Regional University Hospital Center of the city of Tours, in France. Our goal is to test CaDQM within a real small-sized project.
 
-**Application context:**
+**Description of reality:**
 The project concerns the preparation and analysis of medical data for the stratification of Amyotrophic Lateral Sclerosis (ALS) patients. ALS is a neurodegenerative disease characterized by the death of motor neurons in the motor cortex and the anterior horn of the spinal cord with a rapidly fatal prognosis in less than 3 years.
 While no reliable method is routinely used to establish a diagnosis or propose a prognosis for ALS patients, the general strategy pushes medical researchers to acquire ever more clinical, biological and imaging data and encourages them to resort to artificial intelligence approaches to structure and exploit this multiple data. In the healthcare domain, data preparation is a fundamental upstream work for patient stratification and survival analysis.
 
@@ -13,7 +13,7 @@ The main one describes patients, one line per patient, including general demogra
 A preliminary stratification analysis was carried by a data scientist, who also dealt with data preparation. He did not follow a particular DQ methodology but implemented necessary data profiling and transformation activities within an ETL project. 
 
 **Context application:**
-We applied the CaDQM methodology up to and including stage ST6, phases 1 and 2: _DQ Planning_ and _DQ Assessment_. Only the phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained at each stage are presented below:
+We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below:
 
 _ST1 - Elicitation:_ 
 At this stage, we define the context of the dataset by identifying an initial set of context components. According to the contextual information collected with the domain experts (doctors), they are: 
@@ -33,7 +33,7 @@ Data profiling activities were carried out, where patterns and null values were 
 * R6: ALSSFR scores (also represented in several continuous columns) must be decreasing, and R7: outliers must be discarded.
 
 _ST3 - User Requirements Analysis:_ 
-It was not executed as doctors felt not able to express requirements, but they participated to data analysis by answering our questions. So a data-based approach was applied. 
+This stage was not executed as doctors felt not able to express requirements, but they participated to data analysis by answering our questions. So a data-based approach was applied. 
 
 _ST4 - DQ model definition:_ 
 We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context suggests 3 dimensions: 
@@ -83,9 +83,10 @@ Finally, the DQ model includes 3 DQ dimensions, their DQ factors (5 different), 
 
 [Implementation of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
-_ST5 - DQ measurement:_ This stage executed the measurement methods, collecting DQ metadata and then, _the DQ assessment stage_, was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined and is being implemented within an ETL tool.
+_ST5 - DQ measurement:_ This stage executed the measurement methods, collecting DQ metadata and then, _the DQ assessment stage_, was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). 
 
 _ST6 - DQ assessment:_ 
+DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined and is being implemented within an ETL tool.
 
 **RESULTS: **
 The application of the first 2 phases of CaDQM, DQ Planning and DQ Assessment, with an explicit use of context allowed a more robust analysis of data, leading to the identification of more DQ problems, compared to the preliminary work of the data analyst. In particular, having the data context helped in the execution of data profiling tasks, since it allowed the identification of relevant data and the establishment of priorities among them. Furthermore, the use of CaDQM allowed the definition of a DQ model funded on context, which perfectly documents DQ assessment goals and is a valuable input for the setting and implementation of an improvement plan. Although doctors do not explicitly stated DQ requirements, they valued data analysis results and validated (and complemented) the obtained context components and the DQ model that resulted. Once the improvement phase finished, a new stratification analysis will be performed, allowing for more user feedback.
