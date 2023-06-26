@@ -60,7 +60,6 @@ metId = “checkDomainRule”
 K = getKeyAttribute(T)
 
 > for each tuple in T
-
 > {
 
 > > @Checks domain rule
