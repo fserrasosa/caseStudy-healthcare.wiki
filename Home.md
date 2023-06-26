@@ -51,16 +51,15 @@ For example, next we present the pseudo-code of one of the methods, called **Che
 
 **checkDomainRule(T:tableName, A:attributeName, MIN, MAX:integer){**
 
-@The method name
+> @The method name
 
-metId = “checkDomainRule”
+> metId = “checkDomainRule”
 
-@Obtains key attribute from table metadata
+> @Obtains key attribute from table metadata
 
-K = getKeyAttribute(T)
+> K = getKeyAttribute(T)
 
-> for each tuple in T
-> {
+> for each tuple in T{
 
 > > @Checks domain rule
 
