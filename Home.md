@@ -20,7 +20,7 @@ A preliminary stratification analysis was carried by a data scientist, who also 
 
 We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below.
 
-_STAGE 1 - Elicitation:_ At this stage, we define the context of the selected dataset by identifying an initial set of context components. Contextual information is collected with the domain experts by performing the following activities:
+_**STAGE 1 - Elicitation:**_ At this stage, we define the context of the selected dataset by identifying an initial set of context components. Contextual information is collected with the domain experts by performing the following activities:
 
 Activity 1. Data at hand selection: The dataset, whose quality will be evaluated, is selected.
 
@@ -61,7 +61,7 @@ Activity 2. Organization elements analysis: Among the elements of the organizati
 > > OD: They are not identified at this stage
 
 
-_STAGE 2 - Data Analysis:_ At this stage, the context components identified in the previous stage can guide this stage. In addition, the context can be updated by identifying new context components.
+_**STAGE 2 - Data Analysis:**_ At this stage, the context components identified in the previous stage can guide this stage. In addition, the context can be updated by identifying new context components.
 
 Activity 1. Data profiling: Data characteristics are analyzed by applying data profiling tasks. Patterns and null values are looked for in the dataset. 
 
@@ -85,7 +85,7 @@ Activity 3. With the results of the activity 1 and 2, new context components are
 _STAGE 3 - User Requirements Analysis:_ Activities of this stage (questionnaires, evaluation forms, interviews or/and meetings), are not executed because doctors felt not able to express requirements, but they participated to data analysis (stage 2) by answering our questions. So a data-based approach was applied. 
 
 
-_STAGE 4 - DQ model definition:_ We define a data quality model according to the context. For this, the following activities are executed.
+_**STAGE 4 - DQ model definition:**_ We define a data quality model according to the context. For this, the following activities are executed.
 
 Activity 1. DQ dimensions selection: We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context components suggests 3 dimensions: 
 
@@ -155,15 +155,15 @@ Finally, the DQ model includes 3 DQ dimensions, their DQ factors (5 different), 
 
 > [Implementation of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
-_STAGE 5 - DQ measurement:_ This stage executed the measurement methods, collecting DQ metadata which was stored in a specially designed database.
+_**STAGE 5 - DQ measurement:**_ This stage executed the measurement methods, collecting DQ metadata which was stored in a specially designed database.
 
 Activity 1. DQ metrics execution
 
 > [Execution of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
-_STAGE 6 - DQ assessment:_ This stage was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined (execution of the last phase of our methodology), and will be implemented within an ETL tool.
+_**STAGE 6 - DQ assessment:**_ This stage was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined (execution of the last phase of our methodology), and will be implemented within an ETL tool.
 
 
-**RESULTS:**
+**RESULTS obtained with CaDQM:**
 
 The application of the first 2 phases of CaDQM, DQ Planning and DQ Assessment, with an explicit use of context allowed a more robust analysis of data, leading to the identification of more DQ problems, compared to the preliminary work of the data analyst. In particular, having the data context helped in the execution of data profiling tasks, since it allowed the identification of relevant data and the establishment of priorities among them. Furthermore, the use of CaDQM allowed the definition of a DQ model funded on context, which perfectly documents DQ assessment goals and is a valuable input for the setting and implementation of an improvement plan. Although doctors do not explicitly stated DQ requirements, they valued data analysis results and validated (and complemented) the obtained context components and the DQ model that resulted. Once the improvement phase finished, a new stratification analysis will be performed, allowing for more user feedback.
