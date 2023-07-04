@@ -20,9 +20,7 @@ A preliminary stratification analysis was carried by a data scientist, who also 
 
 We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below.
 
-_STAGE 1 - Elicitation:_ 
-
-At this stage, we define the context of the selected dataset by identifying an initial set of context components. Contextual information is collected with the domain experts by performing the following activities:
+_STAGE 1 - Elicitation:_ At this stage, we define the context of the selected dataset by identifying an initial set of context components. Contextual information is collected with the domain experts by performing the following activities:
 
 Activity 1. Data at hand selection: The dataset, whose quality will be evaluated, is selected.
 
@@ -63,9 +61,7 @@ Activity 2. Organization elements analysis: Among the elements of the organizati
 > > OD: They are not identified at this stage
 
 
-_STAGE 2 - Data Analysis:_ 
-
-At this stage, the context components identified in the previous stage can guide this stage. In addition, the context can be updated by identifying new context components.
+_STAGE 2 - Data Analysis:_ At this stage, the context components identified in the previous stage can guide this stage. In addition, the context can be updated by identifying new context components.
 
 Activity 1. Data profiling: Data characteristics are analyzed by applying data profiling tasks. Patterns and null values are looked for in the dataset. 
 
@@ -86,25 +82,44 @@ Activity 3. With the results of the activity 1 and 2, new context components are
 > DQR6: ALSSFR scores (also represented in several continuous columns) must be decreasing, and R7: outliers must be discarded
 
 
-_STAGE 3 - User Requirements Analysis:_ 
-
-Activities of this stage (questionnaires, evaluation forms, interviews or/and meetings), are not executed because doctors felt not able to express requirements, but they participated to data analysis (stage 2) by answering our questions. So a data-based approach was applied. 
+_STAGE 3 - User Requirements Analysis:_ Activities of this stage (questionnaires, evaluation forms, interviews or/and meetings), are not executed because doctors felt not able to express requirements, but they participated to data analysis (stage 2) by answering our questions. So a data-based approach was applied. 
 
 
-_STAGE 4 - DQ model definition:_ 
+_STAGE 4 - DQ model definition:_ We define a data quality model according to the context. For this, the following activities are executed.
 
-We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context components suggests 3 dimensions: 
-* Accuracy
-* Completeness
-* Consistency
+Activity 1. DQ dimensions selection: We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context components suggests 3 dimensions: 
 
-In particular, a detailed analysis of the context components allowed us to select more specific facets, called DQ factors, of each DQ dimension. For instance:  
-* Syntactic accuracy from R4, and Precision from R1 (for Accuracy)
-* Density from FN and R2 (for Completeness)
-* Domain integrity from BR1 and R4, Intra-relation integrity from R5 and R6, and Inter-relation integrity from R3 (for Consistency)
+> Accuracy: from DQR1 and DQR4
 
-For each DQ dimension, we defined DQ metrics, and implemented measuring methods that take parameters from some context components. 
-For example, next we present the pseudo-code of one of the methods, called **CheckDomainRule**. This method checks whether values of a numerical attribute are within a given range. It is used to check whether business rule BR1, a context component, is satisfied. 
+> Completeness: from FN and R2 
+
+> Consistency: from BR1, DQR3, DQR4, DQR5, DQR6
+
+Activity 2. DQ factors selection: In particular, a detailed analysis of the context components is performed at this activity. It allowed us to select more specific facets, called DQ factors, of each DQ dimension. 
+
+> For Accuracy: Syntactic accuracy from R4, and Precision from R1
+
+> For completeness: Density from FN and R2
+
+> For Consistency: Domain integrity from BR1 and R4, Intra-relation integrity from R5 and R6, and Inter-relation integrity from R3
+
+Activity 3. DQ metrics definition: For each DQ factor, it is possible to define a set of DQ metrics. 
+
+A DQ metrics definition is presented below.
+
+> Metric name: checkDomainRule
+
+> Description: This DQ metric evaluates whether a value verifies a business rule.
+
+> <influenced by> Ctx. comp.: BR1 (0 ≤ ALS ≤ 48)
+
+> Granularity:                Value
+
+> Result domain:              {0, 1}
+
+> Parameter types:            Strings, Integers
+
+Activity 4. DQ methods implementation: Each DQ metric can be implemented by several methods. These measuring methods can take parameters from the context components. Next we present the pseudo-code of one of the methods, called **CheckDomainRule**. This method checks whether values of a numerical attribute are within a given range. It is used to check whether business rule BR1, a context component, is satisfied. 
 
 **checkDomainRule(T:tableName, A:attributeName, MIN, MAX:integer){**
 
@@ -138,15 +153,16 @@ For example, next we present the pseudo-code of one of the methods, called **Che
 
 Finally, the DQ model includes 3 DQ dimensions, their DQ factors (5 different), and several DQ metrics and measurement methods, whose implementation was carried out by Imen Haddar. Measurement methods were implemented in Python within a Jupiter notebook. They can be consulted at the following link: 
 
-[Implementation of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
+> [Implementation of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
-_STAGE 5 - DQ measurement:_ 
+_STAGE 5 - DQ measurement:_ This stage executed the measurement methods, collecting DQ metadata which was stored in a specially designed database.
 
-This stage executed the measurement methods, collecting DQ metadata which was stored in a specially designed database.
+Activity 1. DQ metrics execution
 
-_STAGE 6 - DQ assessment:_ 
+> [Execution of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
-This stage was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined (execution of the last phase of our methodology), and will be implemented within an ETL tool.
+_STAGE 6 - DQ assessment:_ This stage was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined (execution of the last phase of our methodology), and will be implemented within an ETL tool.
+
 
 **RESULTS:**
 
