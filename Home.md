@@ -69,10 +69,9 @@ At this stage, the context components identified in the previous stage can guide
 
 Activity 1. Data profiling: Data characteristics are analyzed by applying data profiling tasks. Patterns and null values are looked for in the dataset. 
 
-Activity 2. Data quality estimation: According to the data characteristics, it is possible to estimate the quality of the data at hand. The results of this activity suggest the facets (as accuracy or completeness) of the quality of data that need to be analysed.
+Activity 2. Data quality estimation: According to the data characteristics, it is possible to estimate the quality of the data at hand. The results of this activity suggest facets of data quality (as completeness, related to the number of nulls identified), that need to be analysed.
 
-
-At the end of this stage, new context components are identified: 
+Activity 3. With the results of the activity 1 and 2, new context components are identified:
 
 > DQR1: date format must be DD/MM/YYYY
  
@@ -89,11 +88,7 @@ At the end of this stage, new context components are identified:
 
 _STAGE 3 - User Requirements Analysis:_ 
 
-This stage is not executed as doctors felt not able to express requirements, but they participated to data analysis by answering our questions. So a data-based approach was applied. 
-
-Activity 1. Questionnaires, evaluation forms, interviews or/and meetings.
-
-> This activity is not executed during the execution of the methodology.
+Activities of this stage (questionnaires, evaluation forms, interviews or/and meetings), are not executed because doctors felt not able to express requirements, but they participated to data analysis (stage 2) by answering our questions. So a data-based approach was applied. 
 
 
 _STAGE 4 - DQ model definition:_ 
