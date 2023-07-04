@@ -87,7 +87,7 @@ _**STAGE 3 - User Requirements Analysis:**_ Activities of this stage (questionna
 
 _**STAGE 4 - DQ model definition:**_ We define a data quality model according to the context. For this, the following activities are executed.
 
-_Activity 1. _DQ dimensions selection: We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context components suggests 3 dimensions: 
+_Activity 1._ DQ dimensions selection: We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context components suggests 3 dimensions: 
 
 > Accuracy: from DQR1 and DQR4
 
@@ -103,7 +103,7 @@ _Activity 2._ DQ factors selection: In particular, a detailed analysis of the co
 
 > For Consistency: Domain integrity from BR1 and R4, Intra-relation integrity from R5 and R6, and Inter-relation integrity from R3
 
-_Activity 3. _DQ metrics definition: For each DQ factor, it is possible to define a set of DQ metrics. 
+_Activity 3._ DQ metrics definition: For each DQ factor, it is possible to define a set of DQ metrics. 
 
 A DQ metrics definition is presented below.
 
@@ -157,9 +157,9 @@ Finally, the DQ model includes 3 DQ dimensions, their DQ factors (5 different), 
 
 _**STAGE 5 - DQ measurement:**_ This stage executed the measurement methods, collecting DQ metadata which was stored in a database designed for this purpose.
 
-_Activity 1._ DQ metrics execution: The execution of the DQ methods and the storage of the results obtained (DQ values) was also an activity carried out by Imen Haddar. These results can be consulted at the following link:
+_Activity 1._ DQ metrics execution: The execution of the DQ methods and the storage of the results obtained (DQ metadata) was also an activity carried out by Imen Haddar. These results can be consulted at the following link:
 
-> [Execution of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
+> [Storage of DQ metadata by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
 _**STAGE 6 - DQ assessment:**_ This stage was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined (execution of the last phase of our methodology), and will be implemented within an ETL tool.
 
