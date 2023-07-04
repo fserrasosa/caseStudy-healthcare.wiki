@@ -105,7 +105,7 @@ _Activity 2._ DQ factors selection: In particular, a detailed analysis of the co
 
 _Activity 3._ DQ metrics definition: For each DQ factor, it is possible to define a set of DQ metrics. 
 
-A DQ metrics definition is presented below.
+A DQ metrics definition is presented below. 
 
 > Metric name: checkDomainRule
 
@@ -118,6 +118,8 @@ A DQ metrics definition is presented below.
 > Result domain:              {0, 1}
 
 > Parameter types:            Strings, Integers
+
+Note that the granularity of this DQ metric is value, because we measure the quality of a data item.
 
 _Activity 4._ DQ methods implementation: Each DQ metric can be implemented by several methods. These measuring methods can take parameters from the context components. Next we present the pseudo-code of one of the methods, called **CheckDomainRule**. This method checks whether values of a numerical attribute are within a given range. It is used to check whether business rule BR1, a context component, is satisfied. 
 
