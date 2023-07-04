@@ -16,7 +16,7 @@ The main one describes patients, one line per patient, including general demogra
 
 A preliminary stratification analysis was carried by a data scientist, who also dealt with data preparation. He did not follow a particular DQ methodology but implemented necessary data profiling and transformation activities within an ETL project. 
 
-**Application of the context-aware data quality management (CaDQM) methodology:**
+**# Application of the context-aware data quality management (CaDQM) methodology**
 
 We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below.
 
