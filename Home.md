@@ -1,22 +1,22 @@
-**Introduction:**
+**Introduction**
 
 We experimented our approach within a regional research project in collaboration with the Regional University Hospital Center of the city of Tours, in France. Our goal is to test CaDQM within a real small-sized project.
 
-**Reality description:**
+**Reality description**
 
 The project concerns the preparation and analysis of medical data for the stratification of Amyotrophic Lateral Sclerosis (ALS) patients. ALS is a neurodegenerative disease characterized by the death of motor neurons in the motor cortex and the anterior horn of the spinal cord with a rapidly fatal prognosis in less than 3 years.
 While no reliable method is routinely used to establish a diagnosis or propose a prognosis for ALS patients, the general strategy pushes medical researchers to acquire ever more clinical, biological and imaging data and encourages them to resort to artificial intelligence approaches to structure and exploit this multiple data. In the healthcare domain, data preparation is a fundamental upstream work for patient stratification and survival analysis.
 
-**Dataset description:**
+**Dataset description**
 
 The source dataset contains demographic, clinical and biological data about 1660 local patients diagnosed with ALS from 1991 to 2022. Patients records were anonymized and exported as CSV files.
 The main one describes patients, one line per patient, including general demographics (e.g. sex, dob and profession), diagnosis (e.g. zone, symptoms, age at diagnosis) and also clinical indicators (e.g. ALS-FRS score, body mass index and cardiovascular fitness) periodically measured during medical appointments. The latter are represented via multiple columns instead of time series (35 columns are used for each type of indicator), resulting in a large number of columns (478) with a big amount of null values. The other files describes further clinical and biological results.
 
-**Preliminary work:**
+**Preliminary work**
 
 A preliminary stratification analysis was carried by a data scientist, who also dealt with data preparation. He did not follow a particular DQ methodology but implemented necessary data profiling and transformation activities within an ETL project. 
 
-**# Application of the context-aware data quality management (CaDQM) methodology**
+**Application of the context-aware data quality management (CaDQM) methodology**
 
 We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below.
 
