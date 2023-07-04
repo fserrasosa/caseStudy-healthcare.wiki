@@ -30,49 +30,71 @@ Activity 1. Data at hand selection: The dataset, whose quality will be evaluated
 
 Activity 2. Organization elements analysis: Among the elements of the organization, the first context components of the data at hand are identified.
 
-> Application domain 
+> Application domain
 > > AP: healthcare
+
 > Users characteristics 
 > > UC1: medical researchers
+
 > > UC2: data scientists
+
 > Tasks at hand 
 > > TH: the stratification of ALS
+
 > Business rules 
 > > BR1: 0 ≤ ALS ≤ 48
-> System requirement
+
+> System requirements
 > > SR: They are not identified at this stage
-> Data quality requirement
+
+> Data quality requirements
 > > DQR: They are not identified at this stage
+
 > Data filtering needs
 > > FN1: undiagnosed patients are discarded
+
 > Metadata
 > > MD: They are not identified at this stage
+
 > Data quality metadata
 > > DQMD: They are not identified at this stage
+
 > Other data
 > > OD: They are not identified at this stage
 
 
 _STAGE 2 - Data Analysis:_ 
 
-ST2.1-Data profiling
-ST2.2-Data preparation
+At this stage, the context components identified in the previous stage can guide this stage. In addition, the context can be updated by identifying new context components.
+
+Activity 1. Data profiling: Data characteristics are analyzed by applying data profiling tasks. Patterns and null values are looked for in the dataset. 
+
+Activity 2. Data quality estimation: According to the data characteristics, it is possible to estimate the quality of the data at hand. The results of this activity suggest the facets (as accuracy or completeness) of the quality of data that need to be analysed.
 
 
+At the end of this stage, new context components are identified: 
 
-Data profiling activities were carried out, where patterns and null values were looked for in the dataset. New context components were obtained, in particular new DQ requirements, for instance: 
-* R1: date format must be DD/MM/YYYY, 
-* R2: biological values with many null values are discarded, 
-* R3: each patient must have at least 5 medical appointments, 
-* R4: possible values for diagnosis zone are: Spinal, Bulbar and Respiratory, 
-* R5: appointment dates (represented in several continuous columns) must be increasing, 
-* R6: ALSSFR scores (also represented in several continuous columns) must be decreasing, and R7: outliers must be discarded.
+> DQR1: date format must be DD/MM/YYYY
+ 
+> DQR2: biological values with many null values are discarded
+
+> DQR3: each patient must have at least 5 medical appointments
+
+> DQR4: possible values for diagnosis zone are: Spinal, Bulbar and Respiratory
+
+> DQR5: appointment dates (represented in several continuous columns) must be increasing
+
+> DQR6: ALSSFR scores (also represented in several continuous columns) must be decreasing, and R7: outliers must be discarded
+
 
 _STAGE 3 - User Requirements Analysis:_ 
 
-ST3.1-Questionnaires, evaluation forms, interviews or/and meetings
+This stage is not executed as doctors felt not able to express requirements, but they participated to data analysis by answering our questions. So a data-based approach was applied. 
 
-This stage was not executed as doctors felt not able to express requirements, but they participated to data analysis by answering our questions. So a data-based approach was applied. 
+Activity 1. Questionnaires, evaluation forms, interviews or/and meetings.
+
+> This activity is not executed during the execution of the methodology.
+
 
 _STAGE 4 - DQ model definition:_ 
 
