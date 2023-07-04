@@ -16,26 +16,26 @@ The main one describes patients, one line per patient, including general demogra
 
 A preliminary stratification analysis was carried by a data scientist, who also dealt with data preparation. He did not follow a particular DQ methodology but implemented necessary data profiling and transformation activities within an ETL project. 
 
-**Context application:**
+**Application of the context-aware data quality management (CaDQM) methodology:**
 
 We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below:
 
-_ST1 - Elicitation:_ 
+_STAGE 1 - Elicitation:_ 
 
 At this stage, we define the context of the selected dataset by identifying an initial set of context components. Contextual information is collected with the domain experts by performing the following activities:
 
-1. Organization elements analysis
+Activity 1. Organization elements analysis
 
-* application domain, AP: healthcare, 
-* users characteristics, UC1: medical researchers, UC2: data scientists, 
-* task at hand, TH: the stratification of ALS, 
-* business rules, e.g. BR1: 0 ≤ ALS ≤ 48, and 
-* data filtering needs, e.g. FN: undiagnosed patients are discarded
+> * application domain, AP: healthcare, 
+> * users characteristics, UC1: medical researchers, UC2: data scientists, 
+> * task at hand, TH: the stratification of ALS, 
+> * business rules, e.g. BR1: 0 ≤ ALS ≤ 48, and 
+> * data filtering needs, e.g. FN: undiagnosed patients are discarded
 
-2. Data at hand selection
+Activity 2. Data at hand selection
 
 
-_ST2 - Data Analysis:_ 
+_STAGE 2 - Data Analysis:_ 
 
 ST2.1-Data profiling
 ST2.2-Data preparation
@@ -50,13 +50,13 @@ Data profiling activities were carried out, where patterns and null values were 
 * R5: appointment dates (represented in several continuous columns) must be increasing, 
 * R6: ALSSFR scores (also represented in several continuous columns) must be decreasing, and R7: outliers must be discarded.
 
-_ST3 - User Requirements Analysis:_ 
+_STAGE 3 - User Requirements Analysis:_ 
 
 ST3.1-Questionnaires, evaluation forms, interviews or/and meetings
 
 This stage was not executed as doctors felt not able to express requirements, but they participated to data analysis by answering our questions. So a data-based approach was applied. 
 
-_ST4 - DQ model definition:_ 
+_STAGE 4 - DQ model definition:_ 
 
 We selected DQ dimensions based on the context components and on the results obtained at the Data Analysis stage. Initially, the context components suggests 3 dimensions: 
 * Accuracy
@@ -105,11 +105,11 @@ Finally, the DQ model includes 3 DQ dimensions, their DQ factors (5 different), 
 
 [Implementation of DQ metrics by Imen Haddar.](https://github.com/imen2000/pfe_on/tree/main)
 
-_ST5 - DQ measurement:_ 
+_STAGE 5 - DQ measurement:_ 
 
 This stage executed the measurement methods, collecting DQ metadata which was stored in a specially designed database.
 
-_ST6 - DQ assessment:_ 
+_STAGE 6 - DQ assessment:_ 
 
 This stage was performed based on DQ metadata and reference values (e.g. R3 asks for at least 5 appointments). DQ assessment results helped to identify improvement needs. Based on this a preliminary improvement plan was defined (execution of the last phase of our methodology), and will be implemented within an ETL tool.
 
