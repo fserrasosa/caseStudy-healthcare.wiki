@@ -22,14 +22,25 @@ We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM m
 
 _ST1 - Elicitation:_ 
 
-At this stage, we define the context of the dataset by identifying an initial set of context components. According to the contextual information collected with the domain experts (doctors), they are: 
+At this stage, we define the context of the selected dataset by identifying an initial set of context components. Contextual information is collected with the domain experts by performing the following activities:
+
+1. Organization elements analysis
+
 * application domain, AP: healthcare, 
 * users characteristics, UC1: medical researchers, UC2: data scientists, 
 * task at hand, TH: the stratification of ALS, 
 * business rules, e.g. BR1: 0 ≤ ALS ≤ 48, and 
 * data filtering needs, e.g. FN: undiagnosed patients are discarded
 
+2. Data at hand selection
+
+
 _ST2 - Data Analysis:_ 
+
+ST2.1-Data profiling
+ST2.2-Data preparation
+
+
 
 Data profiling activities were carried out, where patterns and null values were looked for in the dataset. New context components were obtained, in particular new DQ requirements, for instance: 
 * R1: date format must be DD/MM/YYYY, 
@@ -40,6 +51,8 @@ Data profiling activities were carried out, where patterns and null values were 
 * R6: ALSSFR scores (also represented in several continuous columns) must be decreasing, and R7: outliers must be discarded.
 
 _ST3 - User Requirements Analysis:_ 
+
+ST3.1-Questionnaires, evaluation forms, interviews or/and meetings
 
 This stage was not executed as doctors felt not able to express requirements, but they participated to data analysis by answering our questions. So a data-based approach was applied. 
 
