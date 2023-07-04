@@ -2,12 +2,12 @@
 
 We experimented our approach within a regional research project in collaboration with the Regional University Hospital Center of the city of Tours, in France. Our goal is to test CaDQM within a real small-sized project.
 
-**Description of reality:**
+**Reality description:**
 
 The project concerns the preparation and analysis of medical data for the stratification of Amyotrophic Lateral Sclerosis (ALS) patients. ALS is a neurodegenerative disease characterized by the death of motor neurons in the motor cortex and the anterior horn of the spinal cord with a rapidly fatal prognosis in less than 3 years.
 While no reliable method is routinely used to establish a diagnosis or propose a prognosis for ALS patients, the general strategy pushes medical researchers to acquire ever more clinical, biological and imaging data and encourages them to resort to artificial intelligence approaches to structure and exploit this multiple data. In the healthcare domain, data preparation is a fundamental upstream work for patient stratification and survival analysis.
 
-**Dataset:**
+**Dataset description:**
 
 The source dataset contains demographic, clinical and biological data about 1660 local patients diagnosed with ALS from 1991 to 2022. Patients records were anonymized and exported as CSV files.
 The main one describes patients, one line per patient, including general demographics (e.g. sex, dob and profession), diagnosis (e.g. zone, symptoms, age at diagnosis) and also clinical indicators (e.g. ALS-FRS score, body mass index and cardiovascular fitness) periodically measured during medical appointments. The latter are represented via multiple columns instead of time series (35 columns are used for each type of indicator), resulting in a large number of columns (478) with a big amount of null values. The other files describes further clinical and biological results.
@@ -18,21 +18,39 @@ A preliminary stratification analysis was carried by a data scientist, who also 
 
 **Application of the context-aware data quality management (CaDQM) methodology:**
 
-We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below:
+We applied the phases 1 and 2, _DQ Planning_ and _DQ Assessment_, of the CaDQM methodology. They include the first 6 stages of the methodology. The phase called _DQ improvement_ was not executed, which includes the last 3 stages of CaDQM. The results obtained in the executed stages are presented below.
 
 _STAGE 1 - Elicitation:_ 
 
 At this stage, we define the context of the selected dataset by identifying an initial set of context components. Contextual information is collected with the domain experts by performing the following activities:
 
-Activity 1. Organization elements analysis
+Activity 1. Data at hand selection: The dataset, whose quality will be evaluated, is selected.
 
-> * application domain, AP: healthcare, 
-> * users characteristics, UC1: medical researchers, UC2: data scientists, 
-> * task at hand, TH: the stratification of ALS, 
-> * business rules, e.g. BR1: 0 ≤ ALS ≤ 48, and 
-> * data filtering needs, e.g. FN: undiagnosed patients are discarded
+> dataset containing demographic, clinical and biological data
 
-Activity 2. Data at hand selection
+Activity 2. Organization elements analysis: Among the elements of the organization, the first context components of the data at hand are identified.
+
+> Application domain 
+> > AP: healthcare
+> Users characteristics 
+> > UC1: medical researchers
+> > UC2: data scientists
+> Tasks at hand 
+> > TH: the stratification of ALS
+> Business rules 
+> > BR1: 0 ≤ ALS ≤ 48
+> System requirement
+> > SR: They are not identified at this stage
+> Data quality requirement
+> > DQR: They are not identified at this stage
+> Data filtering needs
+> > FN1: undiagnosed patients are discarded
+> Metadata
+> > MD: They are not identified at this stage
+> Data quality metadata
+> > DQMD: They are not identified at this stage
+> Other data
+> > OD: They are not identified at this stage
 
 
 _STAGE 2 - Data Analysis:_ 
